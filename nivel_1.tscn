@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dc7ybunx1wg17"]
+
+[ext_resource type="PackedScene" uid="uid://cg5q5bfl0ta62" path="res://Player.tscn" id="2_eciuy"]
+[ext_resource type="Script" uid="uid://b5fvcaywmqm0b" path="res://button.gd" id="3_2lask"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2gv8"]
+size = Vector2(1920, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eciuy"]
+size = Vector2(1080, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lask"]
+size = Vector2(1080, 20)
+
+[node name="Nivel1" type="Node2D" unique_id=77432020]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1627353149]
+position = Vector2(960, 1080)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1502864335]
+shape = SubResource("RectangleShape2D_m2gv8")
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=381853020]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=712722495]
+position = Vector2(0, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=943340472]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_eciuy")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1920491050]
+position = Vector2(1920, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1462361480]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_2lask")
+
+[node name="Interfaz" type="CanvasLayer" parent="." unique_id=1659805559]
+
+[node name="Button" type="Button" parent="Interfaz" unique_id=1988996603]
+offset_left = 1754.0
+offset_top = 25.0
+offset_right = 1883.0
+offset_bottom = 74.0
+text = "Salir"
+script = ExtResource("3_2lask")
+
+[node name="Player" parent="." unique_id=1802548306 instance=ExtResource("2_eciuy")]
+position = Vector2(1115, 908)
+
+[connection signal="pressed" from="Interfaz/Button" to="Interfaz/Button" method="_on_pressed"]
